@@ -17,7 +17,7 @@ def analyze_user_behavior(spark):
     print("==================================================")
 
     # 1. 从 HDFS 读取数据 (路径预留，待你的数据生成脚本产出后上传至此)
-    hdfs_input_path = "hdfs://localhost:9000/課設/input/user_behavior.csv"
+    hdfs_input_path = "/spark_project/input/user_behavior.csv"
     
     print(f"[INFO] 正在从 HDFS 读取原始购物行为数据: {hdfs_input_path}")
     
@@ -60,14 +60,14 @@ def analyze_user_behavior(spark):
 
     if pv > 0:
         print(f"  - 页面总浏览量 (PV): {pv}")
-        print(f"  - 加购总次数 (Cart): {cart}  | 转化率: {round((cart/pv)*100, 2)}%")
-        print(f"  - 收藏总次数 (Fav): {fav}   | 转化率: {round((fav/pv)*100, 2)}%")
-        print(f"  - 最终购买数 (Buy): {buy}   | 整体购买转化率: {round((buy/pv)*100, 2)}%")
+        print(f"  - 加购总次数 (Cart): {cart}  | 转化率: {(cart/pv)*100:.2f}%")
+        print(f"  - 收藏总次数 (Fav): {fav}   | 转化率: {(fav/pv)*100:.2f}%")
+        print(f"  - 最终购买数 (Buy): {buy}   | 整体购买转化率: {(buy/pv)*100:.2f}%")
     else:
         print("[WARN] 暂无浏览行为数据，无法计算转化漏斗。")
 
     # 6. 将高价值分析结果持久化回 HDFS，方便后续 Hive 报表或可视化对接
-    hdfs_output_path = "hdfs://localhost:9000/課設/output/top_categories_result"
+    hdfs_output_path ="/spark_project/output/top_categories_result"
     print(f"\n[INFO] 正在将热门类目分析结果保存回 HDFS: {hdfs_output_path}")
     top_categories.write.mode("overwrite").csv(hdfs_output_path, header=True)
     
